@@ -1,5 +1,4 @@
-#include <limits.h>
-#include <stdio.h>
+#include "libft.h"
 
 int	ft_isspace(int c)
 {

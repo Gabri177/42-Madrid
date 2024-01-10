@@ -1,8 +1,8 @@
-
+#include "libft.h"
 
 char *ft_strrchr(const char *str, int c)
 {
-	char	*p;
+	const char	*p;
 
 	p = 0;
 	while (*str)
@@ -11,5 +11,5 @@ char *ft_strrchr(const char *str, int c)
 			p = str;
 		str ++;
 	}
-	return (p);
+	return ((char *)p);
 }

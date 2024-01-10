@@ -1,25 +1,25 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_strcmp.c                                        :+:      :+:    :+:   */
+/*   ft_isalnum.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: yugao <yugao@student.42madrid.com>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2023/11/12 16:01:52 by yugao             #+#    #+#             */
-/*   Updated: 2023/11/13 20:55:01 by yugao            ###   ########.fr       */
+/*   Created: 2024/01/08 12:41:48 by yugao             #+#    #+#             */
+/*   Updated: 2024/01/08 12:48:26 by yugao            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include <unistd.h>
+#include "libft.h"
 
-int	ft_strcmp(char *s1, char *s2)
+int	ft_isalnum(int c)
 {
-	while (*s1 != '\0' || *s2 != '\0')
-	{
-		if (*s1 != *s2)
-			return ((int)(*s1) - (int)(*s2));
-		s1 ++;
-		s2 ++;
-	}
-	return (0);
+	if (c >= '0' && c <= '9')
+		return (1);
+	else if (c >= 'A' && c <= 'Z')
+		return (1);
+	else if (c >= 'a' && c <= 'z')
+		return (1);
+	else
+		return (0);
 }

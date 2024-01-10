@@ -1,10 +1,10 @@
-#include <stdio.h>
+#include "libft.h"
 
 int ft_memcmp(const void *ptr1, const void *ptr2, size_t n)
 {
 	const char	*p1;
 	const char	*p2;
-	int			i;
+	size_t		i;
 
 	i = 0;
 	p1 = (char *)ptr1;
