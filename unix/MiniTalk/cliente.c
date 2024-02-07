@@ -6,7 +6,7 @@
 /*   By: yugao <yugao@student.42madrid.com>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/02/06 20:32:41 by yugao             #+#    #+#             */
-/*   Updated: 2024/02/06 21:57:03 by yugao            ###   ########.fr       */
+/*   Updated: 2024/02/07 21:19:59 by yugao            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,7 @@ static void	ft_kill (pid_t pid, int sig)
 {
 	if (kill (pid, sig) == -1)
 	{
-		ft_putstr_fd ("Deteccion de un error cuando se intenta enviar la informacion! \n", 1);
+		ft_putstr_fd ("Error cuando se intenta enviar la informacion! \n", 1);
 		exit (EXIT_FAILURE);
 	}
 }
