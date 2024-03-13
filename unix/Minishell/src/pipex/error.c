@@ -6,7 +6,7 @@
 /*   By: javgao <jjuarez-@student.42madrid.com>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/03/12 10:39:19 by javgao            #+#    #+#             */
-/*   Updated: 2024/03/12 13:26:57 by javgao           ###   ########.fr       */
+/*   Updated: 2024/03/13 06:49:54 by javgao           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,22 +14,12 @@
 
 void	error_message(char *file)
 {
-	char	*message;
-
-	ft_putstr_fd("minishell: ", 2);
-	message = ft_strdup(strerror(errno));
-	if (message)
-		ft_putstr_fd(message, 2);
-	else
-		ft_putstr_fd("error allocating error_message", 2);
 	if (file)
 	{
 		ft_putstr_fd(": ", 2);
 		ft_putstr_fd(file, 2);
 	}
 	ft_putstr_fd("\n", 2);
-	if (message)
-		free(message);
 }
 
 void	cmd_not_found(t_pipex *pipex, int i)
