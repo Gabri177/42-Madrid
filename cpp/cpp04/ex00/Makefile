@@ -1,9 +1,9 @@
 # Makefile
 
 CPPFLAGS = -Wall -Werror -Wextra -std=c++98
-CPPFILE = main.cpp 
+CPPFILE = main.cpp Animal.cpp Dog.cpp Cat.cpp WrongAnimal.cpp WrongCat.cpp
 OFILE = $(CPPFILE:.cpp=.o)
-NAME = ClapTrap
+NAME = Animal
 
 all: $(NAME)
 
