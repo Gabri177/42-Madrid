@@ -5,9 +5,9 @@ Dog::Dog(void): Animal("Dog") {
 	this->ideas = new Brain;
 	std::cout << "Class [Dog](void) constructor called!!\n";
 }
-Dog::Dog(const Dog &obj): Animal(obj.type){
+Dog::Dog(const Dog &obj){
 	
-	this->ideas = new Brain;
+	*this = obj;
 	std::cout << "Class [Dog](Dog) constructor called!!\n";
 }
 Dog::~Dog(void){
@@ -19,6 +19,11 @@ Dog&				Dog::operator=(const Dog &obj){
 
 	if (this != &obj){
 
+		this->ideas = new Brain;
+		for (int i = 0; i < 100; i ++){
+
+			this->ideas[i] = obj.ideas[i];
+		}
 		this->type = obj.type;
 	}
 	std::cout << "Class [Dog](Dog) operator called!!\n";

@@ -5,14 +5,16 @@ Animal::Animal(void) : type("UnSet"){
 	std::cout << "class [Animal](void) constructor called!\n";
 }
 
-Animal::Animal(std::string type): type(type){
+Animal::Animal(std::string type){
 
 	std::cout << "class [Animal](string) constructor called!\n";
+	this->type = type;
 }
 
-Animal::Animal(const Animal &obj): type(obj.type){
+Animal::Animal(const Animal &obj){
 
 	std::cout << "class [Animal](Animal) constructor called!\n";
+	this->type = obj.type;
 }
 
 Animal::~Animal(void){

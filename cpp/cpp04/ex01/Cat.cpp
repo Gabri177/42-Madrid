@@ -5,9 +5,9 @@ Cat::Cat(void): Animal("Cat") {
 	this->ideas = new Brain;
 	std::cout << "Class [Cat](void) constructor called!!\n";
 }
-Cat::Cat(const Cat &obj): Animal(obj.type){
+Cat::Cat(const Cat &obj){
 	
-	this->ideas = new Brain;
+	*this = obj;
 	std::cout << "Class [Cat](Cat) constructor called!!\n";
 }
 Cat::~Cat(void){
@@ -18,7 +18,12 @@ Cat::~Cat(void){
 Cat&				Cat::operator=(const Cat &obj){
 
 	if (this != &obj){
+		
+		this->ideas = new Brain;
+		for (int i = 0; i < 100; i ++){
 
+			this->ideas[i] = obj.ideas[i];
+		}
 		this->type = obj.type;
 	}
 	std::cout << "Class [Cat](Cat) operator called!!\n";
