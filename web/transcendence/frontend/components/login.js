@@ -13,14 +13,11 @@ export function renderLogin() {
 window.onload = function() {
     const fragment = window.location.hash;
     const params = new URLSearchParams(fragment.slice(fragment.indexOf('?') + 1));
-    const code = params.get('code');
-
+    const code = params.get('token');
     if (code) {
-        sessionStorage.setItem('auth_code', code);
+        sessionStorage.setItem('auth_token', code);
 
         // Optionally, redirect to a different page after storing the code
         window.location.hash = 'home'; // Replace with your desired route
-    } else {
-        console.error('Authorization code is missing.');
     }
 };
