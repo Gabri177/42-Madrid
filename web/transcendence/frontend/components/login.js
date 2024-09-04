@@ -6,7 +6,6 @@ export function renderLogin() {
     const loginButton = document.getElementById("login-button");
     loginButton.addEventListener("click", () => {
         window.location.href = 'https://api.intra.42.fr/oauth/authorize?client_id=REPLACE_LOCALLY&redirect_uri=http%3A%2F%2Flocalhost%3A8080%2Fapi%2Fauth%2Flogin&response_type=code'
-        //setUserSession();
         window.location.hash = '#home';
     });
 }
@@ -23,7 +22,17 @@ window.onload = async function() {
         sessionStorage.setItem('email', user.email);
         sessionStorage.setItem('name', user.name);
 
-
         window.location.hash = 'home';
     }
 };
+
+
+export function renderLogout() {
+    const logoutButton = document.getElementById('logout-button');
+
+    logoutButton.addEventListener('click', () => {
+        sessionStorage.clear();
+        window.location.hash = 'home';
+
+    })
+}
