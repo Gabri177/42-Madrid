@@ -1,5 +1,5 @@
-import { keyMovePad } from './pong.js';
-import { FPS } from './constants.js';
+import { keyMovePad } from '/pong.js';
+import { FPS } from '/constants.js';
 
 let gameState = false;
 let intervalId = null;

@@ -1,14 +1,10 @@
 
-import * as THREE from '../node_modules/three/build/three.module.js';
+import * as THREE from '/node_modules/three/build/three.module.js';
+import { keyStates, setupKeyControls} from '/controls.js';
+import { padMoveStepLength, tableHeight, tableLength, padLength, FPS, RGB_BALL, RGB_PAD_ENAMY, RGB_PAD_PLAYER, RGB_TABLE, padWidth, BALL_RADIUS, getBallSpeed, setBallSpeed} from '/constants.js';
+import { padEdgeCorrect} from '/edgeJudge.js';
+import { OrbitControls } from '/node_modules/three/build/OrbitControls.js';
 
-import { keyStates, setupKeyControls} from './controls.js';
-import { padMoveStepLength, tableHeight, tableLength, padLength, FPS, RGB_BALL, RGB_PAD_ENAMY, RGB_PAD_PLAYER, RGB_TABLE, padWidth, BALL_RADIUS, getBallSpeed, setBallSpeed} from './constants.js';
-import { padEdgeCorrect} from './edgeJudge.js';
-
-//import { GLTFLoader } from '../node_modules/three/examples/jsm/loaders/GLTFLoader.js';
-//console.log(GLTFLoader);
-//import { GLTFLoader } from 'https://cdn.jsdelivr.net/npm/three@0.152.0/examples/jsm/loaders/GLTFLoader.js';
-//console.log(GLTFLoader);
 
 
 var padYPositionPlayer = 0;
@@ -123,10 +119,33 @@ camera.position.set(0, 80, 140);
 // set the camera look at
 camera.lookAt(0, 0, 0);
 
+
+
+
+
+
+
 // 创建渲染器
 // create a renderer
 const renderer = new THREE.WebGLRenderer({ canvas });
 renderer.setSize(width, height);
+
+
+/////////////////////////////////////////////////////
+//创建摄像机之后，添加以下代码
+const controls = new OrbitControls(camera, renderer.domElement);
+
+// 可选配置：设置控制器的属性
+controls.enableDamping = true; // 启用惯性
+controls.dampingFactor = 0.05; // 惯性系数
+controls.enableZoom = true;    // 启用缩放
+controls.enablePan = false;    // 禁用平移
+controls.minDistance = 50;     // 最小缩放距离
+controls.maxDistance = 500;    // 最大缩放距离
+controls.maxPolarAngle = Math.PI / 2; // 垂直旋转的最大角度（限制为 90 度）
+/////////////////////////////////////////////////////
+
+
 // 进行渲染
 // render the scene
 renderer.render(scene, camera);
@@ -201,6 +220,7 @@ export function keyMovePad() {
     ballDirectionY += ballSpeedY;
 
     resetPositionBall(meshBall, ballDirectionX, ballDirectionY);
+    controls.update();
     renderer.render(scene, camera);
 }
 
@@ -230,5 +250,3 @@ function adjustBallSpeed() {
     console.log(getBallSpeed());
 }
 
-// newPositionY < padYPositionPlayer + padLength / 2 && newPositionY > padYPositionPlayer - padLength / 2
-// newPositionY < padYPositionEnamy + padLength / 2 && newPositionY > padYPositionEnamy - padLength / 2
