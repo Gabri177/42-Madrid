@@ -1,25 +1,38 @@
-export function getUsersChat() {
-    const users = [
-        { id: 1, name: 'Pedro', status: 'online', messages: [{user_id: 1, content: 'Hola, ¿cómo estás?'}, {user_id: 2, content: 'Bien!, gracias'}] },
-        { id: 2, name: 'Elena', status: 'online', messages: [{user_id: 2, content: '¿Qué tal tu día?'}, {user_id: 2, content: '¿Qué tal tu día? jajajaja'}] },
-        { id: 3, name: 'Fede', status: 'online', messages: [{user_id: 2, content: 'Hola a todos!'}, {user_id: 3, content: '¿Alguien ha visto la última película?'}] },
-    ];
-    return users;
-}
+document.addEventListener('DOMContentLoaded', function() {
+    const chatBox = document.getElementById('chatBox');
+    const messageInput = document.getElementById('messageInput');
+    const sendButton = document.getElementById('sendButton');
 
-function getChat(user_id) {
-    return null;
-}
+    const ws = new WebSocket('ws://' + window.location.host + '/ws/room/1/');
 
-export function getChatMessages(chat_id) {
-    const chats = [
-        { id: 1, name: 'Pedro', status: 'online', messages: [{user_id: 1, content: 'Hola, ¿cómo estás?'}, {user_id: 2, content: 'Bien!, gracias'}] },
-        { id: 2, name: 'Elena', status: 'online', messages: [{user_id: 2, content: '¿Qué tal tu día?'}, {user_id: 2, content: '¿Qué tal tu día? jajajaja'}] },
-        { id: 3, name: 'Fede', status: 'online', messages: [{user_id: 2, content: 'Hola a todos!'}, {user_id: 3, content: '¿Alguien ha visto la última película?'}] },
-    ];
-    const chat = chats.find(c => c.id === chat_id)
-    
-    
-    return chat.messages;
-}
+    ws.onopen = function() {
+		console.log('Conectando a WebSocket en:', ws.url);
+    };
 
+    ws.onmessage = function(event) {
+        const data = JSON.parse(event.data);
+        const messageElement = document.createElement('div');
+        messageElement.classList.add('message');
+        messageElement.textContent = `${data.username || "Anonimo"}: ${data.message}`;
+        chatBox.appendChild(messageElement);
+        chatBox.scrollTop = chatBox.scrollHeight;
+    };
+
+    ws.onclose = function() {
+        console.log('WebSocket desconectado');
+    };
+
+    sendButton.onclick = function() {
+        const message = messageInput.value.trim();
+        if (message) {
+            ws.send(JSON.stringify({ 'message': message }));
+            messageInput.value = '';
+        }
+    };
+
+    messageInput.addEventListener('keypress', function(event) {
+        if (event.key === 'Enter') {
+            sendButton.click();
+        }
+    });
+});
