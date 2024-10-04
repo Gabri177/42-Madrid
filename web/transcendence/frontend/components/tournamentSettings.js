@@ -1,5 +1,3 @@
-import { getUsers } from "../api/users.js";
-
 function userList() {
     const users = getUsers();
     console.log("RENDERIZANDO USERS");
