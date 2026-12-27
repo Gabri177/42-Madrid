@@ -8,7 +8,7 @@
 
 The Philosophers project at 42 School is an implementation challenge inspired by the famous Dining Philosophers problem in computer science, which demonstrates synchronization issues and techniques for resolving them. This project aims to practice and understand multithreading, mutexes, semaphores, and processes within a programming context. The task is to simulate a scenario where philosophers sit at a round table, doing one of three things: eating, thinking, or sleeping.
 
-![philo](https://github.com/Gabri177/philosopher/assets/152025617/63efe050-57e9-4a4c-aff1-8670e8f239d3)
+![philo](diagram.jpg)
 
 
 ## Technical Stack

@@ -3,7 +3,7 @@ import * as THREE from '/node_modules/three/build/three.module.js';
 import { keyStates, setupKeyControls} from '/controls.js';
 import { padMoveStepLength, tableHeight, tableLength, padLength, FPS, RGB_BALL, RGB_PAD_ENAMY, RGB_PAD_PLAYER, RGB_TABLE, padWidth, BALL_RADIUS, getBallSpeed, setBallSpeed} from '/constants.js';
 import { padEdgeCorrect} from '/edgeJudge.js';
-import { OrbitControls } from '/node_modules/three/build/OrbitControls.js';
+import { OrbitControls } from '/OrbitControls.js';
 import { getPositionPadJSON, getPositionBallJSON } from '/infoHandler.js';
 import { sendInfoWS, closeWebSocket } from '/socket.js';
 

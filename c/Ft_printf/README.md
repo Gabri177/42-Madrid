@@ -40,7 +40,7 @@ int main(void)
 ## Installation
 To start using ft_printf in your projects, follow these steps:    
 ```c
-git clone https://github.com/Gabri177/ft_printf.git
-cd ft_printf
+git clone https://github.com/Gabri177/42-Madrid.git
+cd 42-Madrid/c/Ft_printf
 make
 ```

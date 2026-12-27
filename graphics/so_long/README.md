@@ -1,5 +1,5 @@
 # So Long - 42 School Project
-![so_long](https://github.com/Gabri177/so_long/assets/152025617/507ddca0-33f5-42e7-a118-0f4834dbaeb9)
+![so_long](demo.gif)
 
 ## Introduction
 &emsp;&emsp;**"So Long"** is a small 2D game project designed as part of the curriculum at 42 School. The main objective of this project is to introduce students to graphical programming and reinforce their skills in C programming, particularly in managing graphics, creating simple game logic, and handling user inputs. The game is built upon the principles of a classic tile-based game where the player must navigate through a map to reach an exit, collect items, and possibly avoid or interact with obstacles or enemies.
@@ -86,11 +86,11 @@ Collision Detection: Implement logic to detect collisions with walls, collectibl
 
 * Clone the Repository: Clone this project to your local machine using Git.
 ```bash
-git clone https://github.com/Gabri177/so_long.git
+git clone https://github.com/Gabri177/42-Madrid.git
 ```
 * Compile the Project: Navigate to the project directory and run the make command to compile the project.
 ```bash
-cd so_long
+cd 42-Madrid/graphics/so_long
 make
 ```
 * Run the Game: After compilation, start the game by running the executable with a map file.

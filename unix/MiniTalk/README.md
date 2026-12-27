@@ -43,7 +43,7 @@ Server PID: 1234
 ## Installation
 Clone the repository and compile the project:
 ```bash
-git clone https://github.com/Gabri177/minitalk.git
-cd minitalk
+git clone https://github.com/Gabri177/42-Madrid.git
+cd 42-Madrid/unix/MiniTalk
 make
 ```
