@@ -1,0 +1,13 @@
+# Local configuration and build output
+.env
+.env.*
+!.env.example
+.DS_Store
+.vscode/
+.idea/
+*.o
+*.a
+*.class
+*.pyc
+__pycache__/
+node_modules/
