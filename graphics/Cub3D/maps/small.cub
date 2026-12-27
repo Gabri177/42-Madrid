@@ -1,0 +1,14 @@
+EA ./texture/background/background_4.xpm
+
+NO ./texture/background/background_3.xpm
+
+SO ./texture/background/background_2.xpm
+
+WE ./texture/background/background_1.xpm
+
+F 0,50,100
+C 0,0,255
+
+111
+1N1
+111
