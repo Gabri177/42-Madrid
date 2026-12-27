@@ -35,7 +35,7 @@ make -C cpp/cpp00/ex00
 ./cpp/cpp00/ex00/megaphone "hello madrid"
 ```
 
-Each project has its own build instructions or Makefile. The graphics projects use MiniLibX. For the Pong prototype, run npm ci inside web/PingPong and serve that folder as the web root. For the two container projects, fill in a local .env next to the corresponding [Inception template](network/Inception/srcs/.env.example) or [transcendence template](web/transcendence/.env.example) before starting Docker.
+Each project has its own build instructions or Makefile. The graphics projects use MiniLibX. For the Pong prototype, run npm ci inside web/PingPong and serve that folder as the web root. For the two container projects, fill in a local .env next to the corresponding [Inception template](network/Inception/srcs/.env.example) or [transcendence template](web/transcendence/.env.example) before starting Docker. For 42 OAuth, replace REPLACE_LOCALLY in [the login screen](web/transcendence/frontend/components/login.js#L14) with the public client ID. Keep the client secret on the server.
 
 ## History
 
